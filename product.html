@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - Roba Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen">
+  <!-- Navigation Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+          <h1 class="text-2xl font-bold text-blue-600 dark:text-blue-400">Roba Shop</h1>
+          <nav class="hidden md:flex space-x-6">
+            <a href="index.html" class="text-blue-600 dark:text-blue-400 font-semibold">Products</a>
+            <a href="admin.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">Admin</a>
+          </nav>
+        </div>
+        <div class="flex items-center space-x-3">
+          <button id="themeToggle" onclick="toggleTheme()" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors" title="Toggle theme">
+            <i data-feather="moon" class="w-5 h-5 text-gray-600 dark:text-gray-300"></i>
+          </button>
+          <a href="wishlist.html" class="relative bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg flex items-center transition-colors">
+            <i data-feather="heart" class="w-5 h-5 mr-2"></i>
+            Wishlist
+            <span id="wishlistCounter" class="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center min-w-[20px]" style="display: none;">0</span>
+          </a>
+          <a href="cart.html" class="relative bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center transition-colors">
+            <i data-feather="shopping-cart" class="w-5 h-5 mr-2"></i>
+            Cart
+            <span id="cartCounter" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center min-w-[20px]" style="display: none;">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6">
+    <!-- Breadcrumb -->
+    <nav class="mb-6">
+      <div class="flex items-center space-x-2 text-sm">
+        <a href="index.html" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300">Products</a>
+        <i data-feather="chevron-right" class="w-4 h-4 text-gray-400 dark:text-gray-500"></i>
+        <span class="text-gray-600 dark:text-gray-300">Product Details</span>
+      </div>
+    </nav>
+
+    <!-- Product Details Section -->
+    <section id="productDetails" class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-8 mb-8">
+      <!-- Product details will be rendered here -->
+    </section>
+
+    <!-- Reviews Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Review Form -->
+      <section class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+        <div class="flex items-center mb-6">
+          <i data-feather="edit-3" class="w-6 h-6 mr-2 text-green-600"></i>
+          <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Write a Review</h2>
+        </div>
+        
+        <form id="reviewForm" class="space-y-4">
+          <div>
+            <label for="reviewerName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Name</label>
+            <input type="text" id="reviewerName" placeholder="Enter your name" 
+                   class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" required>
+          </div>
+          
+          <div>
+            <label for="reviewRating" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Rating</label>
+            <select id="reviewRating" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" required>
+              <option value="">Select a rating</option>
+              <option value="5">⭐⭐⭐⭐⭐ (5 stars) - Excellent</option>
+              <option value="4">⭐⭐⭐⭐☆ (4 stars) - Very Good</option>
+              <option value="3">⭐⭐⭐☆☆ (3 stars) - Good</option>
+              <option value="2">⭐⭐☆☆☆ (2 stars) - Fair</option>
+              <option value="1">⭐☆☆☆☆ (1 star) - Poor</option>
+            </select>
+          </div>
+          
+          <div>
+            <label for="reviewText" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Review</label>
+            <textarea id="reviewText" rows="4" placeholder="Share your experience with this product..." 
+                      class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" required></textarea>
+          </div>
+          
+          <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold flex items-center justify-center transition-colors">
+            <i data-feather="send" class="w-4 h-4 mr-2"></i>
+            Submit Review
+          </button>
+        </form>
+      </section>
+
+      <!-- Reviews List -->
+      <section class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+        <div class="flex items-center mb-6">
+          <i data-feather="message-circle" class="w-6 h-6 mr-2 text-blue-600 dark:text-blue-400"></i>
+          <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Customer Reviews</h2>
+        </div>
+        
+        <div id="reviewList" class="space-y-4 max-h-96 overflow-y-auto">
+          <!-- Reviews will be rendered here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-gray-800 border-t dark:border-gray-700 mt-16">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-center text-gray-600 dark:text-gray-300">
+      <p>&copy; 2025 Roba Shop</p>
+    </div>
+  </footer>
+
+  <script src="js/product.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/recentlyViewed.js"></script>
+  <script src="js/theme.js"></script>
+  <script>
+    feather.replace();
+  </script>
+</body>
+</html>
